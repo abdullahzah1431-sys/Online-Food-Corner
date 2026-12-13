@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodExpress · Admin dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-logo">🍔</div><div>FoodExpress<small>Online Food Ordering</small></div></div>
+      <div class="userbox hidden" id="userbox">
+        <span class="role-pill" id="rolePill"></span><div class="avatar" id="avatar"></div><b id="userName"></b>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <div><h2>Admin dashboard</h2><p>Live reports built with MongoDB aggregation pipelines</p></div>
+      <button class="btn btn-ghost" id="refreshBtn">⟳ Refresh</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">💰 Total revenue</div><div class="val" id="kRevenue">–</div></div>
+      <div class="kpi"><div class="lbl">🧾 Total orders</div><div class="val" id="kOrders">–</div></div>
+      <div class="kpi"><div class="lbl">✅ Delivered</div><div class="val" id="kDelivered">–</div></div>
+      <div class="kpi"><div class="lbl">❌ Cancelled</div><div class="val" id="kCancelled">–</div></div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="panel"><h3>🏆 Top 10 items by revenue <span class="tag">$match → $group → $sort → $lookup</span></h3><div id="topItems"></div></div>
+      <div class="panel"><h3>📊 Revenue by category <span class="tag">$lookup + $group</span></h3><div id="byCategory"></div></div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="panel"><h3>🕒 Recent orders</h3><div id="adminOrders"></div></div>
+      <div><div class="panel"><h3>📈 Orders by status <span class="tag">$group</span></h3><div id="byStatus"></div></div></div>
+    </div>
+
+    <div class="panel">
+      <h3>➕ Add menu item <span class="tag">checked by $jsonSchema</span></h3>
+      <div class="add-form">
+        <div><label for="nName">Name</label><input class="input" id="nName" placeholder="e.g. Chicken Tikka"></div>
+        <div><label for="nCat">Category</label><select class="input" id="nCat"></select></div>
+        <div><label for="nPrice">Price (50–10000)</label><input class="input" id="nPrice" type="number" placeholder="Rs"></div>
+        <div><label for="nStock">Stock</label><input class="input" id="nStock" type="number" placeholder="Qty"></div>
+        <div><label for="nRest">Restaurant</label><input class="input" id="nRest" placeholder="Restaurant name"></div>
+        <button class="btn btn-primary" id="addItemBtn">Add item</button>
+      </div>
+      <p class="hint" style="text-align:left">Try a price of 5 to see MongoDB reject the insert.</p>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>👥 Manage users <span class="tag">admin only · unique email</span></h3>
+      <div class="add-form user-form">
+        <div><label for="uName">Full name</label><input class="input" id="uName" placeholder="e.g. Sara Khan"></div>
+        <div><label for="uEmail">Email</label><input class="input" id="uEmail" placeholder="sara@food.com"></div>
+        <div><label for="uPass">Password</label><input class="input" id="uPass" type="password" placeholder="Min 6 characters"></div>
+        <div><label for="uRole">Role</label><select class="input" id="uRole"><option value="customer">Customer</option><option value="admin">Admin</option></select></div>
+        <button class="btn btn-primary" id="addUserBtn">Add user</button>
+      </div>
+      <div style="margin-top:14px" id="userList"></div>
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

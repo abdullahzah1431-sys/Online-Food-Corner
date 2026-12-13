@@ -1,0 +1,24 @@
+{
+  "name": "online-food-ordering-backend",
+  "version": "2.0.0",
+  "description": "Online Food Ordering - ADBMS lab project (Express + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:validators": "node ../database/schema/validators.js",
+    "db:indexes": "node ../database/indexes/indexes.js",
+    "db:seed": "node ../database/seed/seed.js",
+    "db:setup": "npm run db:validators && npm run db:indexes && npm run db:seed",
+    "db:validation-test": "node ../database/queries/validation-test.js",
+    "db:explain": "node ../database/queries/explain.js",
+    "db:concurrency": "node ../database/queries/concurrency-test.js",
+    "db:readonly-user": "node ../database/users/readonly-user.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.8.0"
+  }
+}

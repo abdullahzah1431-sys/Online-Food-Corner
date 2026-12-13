@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodExpress · Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-logo">🍔</div><div>FoodExpress<small>Online Food Ordering</small></div></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-wrap">
+      <div class="hero">
+        <h1>Hungry? <span>Order</span><br>your favourite food.</h1>
+        <p>Browse thousands of dishes from top restaurants, add to cart and get it delivered hot and fresh.</p>
+        <div class="hero-foods"><div>🍕</div><div>🍔</div><div>🍛</div><div>🍢</div><div>🥡</div><div>🍰</div><div>🥤</div></div>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs">
+          <button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+          <button id="tabRegister" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="field"><label for="email">Email</label><input class="input" id="email" autocomplete="username"><small class="field-error" id="emailError"></small></div>
+          <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password"><small class="field-error" id="passwordError"></small></div>
+          <button class="btn btn-primary btn-block" type="submit">Login</button>
+          <div class="demo-accounts">
+            <div class="demo-acc" onclick="fillDemo('ali@food.com')"><span>👤 <b>Customer</b> · ali@food.com</span><span>click to fill</span></div>
+            <div class="demo-acc" onclick="fillDemo('admin@food.com')"><span>🛠️ <b>Admin</b> · admin@food.com</span><span>click to fill</span></div>
+          </div>
+          <p class="hint">Demo password is the SEED_PASSWORD from backend/.env</p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="field"><label for="rName">Full name</label><input class="input" id="rName" placeholder="Your name"><small class="field-error" id="rNameError"></small></div>
+          <div class="field"><label for="rEmail">Email</label><input class="input" id="rEmail" placeholder="you@example.com"><small class="field-error" id="rEmailError"></small></div>
+          <div class="field"><label for="rPass">Password</label><input class="input" id="rPass" type="password" placeholder="At least 6 characters"><small class="field-error" id="rPassError"></small></div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          <p class="hint">New accounts are always <b>customers</b>. A duplicate email is blocked by the unique index.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>initLoginPage();</script>
+</body>
+</html>
